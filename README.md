@@ -1,0 +1,1 @@
+# Encuesta_Rapida_Parcial
