@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <title>Encuesta Rapida "Disfrutala"</title>
+
+</head>
+<body>
+    <main class="container">                     <!-- NUEVO: envoltura -->
+    <h1>¿Cuál es tu lenguaje favorito?</h1>
+    <p class="sub">Elige</p> 
+
+    <form id="form">
+        <p><strong>Elige una opción:</strong></p>
+        <label class="opcion"><input type="radio" name="lenguaje" value="JavaScript"> JavaScript</label>
+        <label class="opcion"><input type="radio" name="lenguaje" value="Python"> Python</label>
+        <label class="opcion"><input type="radio" name="lenguaje" value="C++"> C++</label>
+        <label class="opcion"><input type="radio" name="lenguaje" value="Otro"> Otro</label>
+        <div class="acciones">                   <!-- NUEVO: agrupa botón + mensaje -->
+        <button type="submit">Votar</button>
+        <span id="msj" class="msg"></span>     <!-- msg con clase -->
+        </div>
+    </form>
+
+    <h2>Resultados</h2>
+    <ul>
+        <li>JavaScript: <span id="js-c">0</span> votos (<span id="js-p">0%</span>)</li>
+        <li>Python: <span id="py-c">0</span> votos (<span id="py-p">0%</span>)</li>
+        <li>C++: <span id="cpp-c">0</span> votos (<span id="cpp-p">0%</span>)</li>
+        <li>Otro: <span id="ot-c">0</span> votos (<span id="ot-p">0%</span>)</li>
+    </ul>
+    <p>Total: <span id="total">0</span></p>
+
+    <script>
+    
+        let js = 0, py = 0, cpp = 0, otros = 0, total = 0;
+
+    
+        const form = document.getElementById('form');
+
+    
+        function actualizar() {
+            document.getElementById('js-c').textContent  = js;
+            document.getElementById('py-c').textContent  = py;
+            document.getElementById('cpp-c').textContent = cpp;
+            document.getElementById('ot-c').textContent  = otros;
+
+            document.getElementById('js-p').textContent  = total ? (js   *100/total).toFixed(1)+'%' : '0%';
+            document.getElementById('py-p').textContent  = total ? (py   *100/total).toFixed(1)+'%' : '0%';
+            document.getElementById('cpp-p').textContent = total ? (cpp  *100/total).toFixed(1)+'%' : '0%';
+            document.getElementById('ot-p').textContent  = total ? (otros*100/total).toFixed(1)+'%' : '0%';
+
+            document.getElementById('total').textContent = total;
+    }
+
+
+    form.addEventListener('submit', function (e) {
+    e.preventDefault(); 
+
+
+        const elegido = document.querySelector('input[name="lenguaje"]:checked');
+        if (!elegido) { alert('Selecciona una opción.'); return; }
+
+
+        if (elegido.value === 'JavaScript') js++;
+        else if (elegido.value === 'Python') py++;
+        else if (elegido.value === 'C++') cpp++;
+        else otros++;
+        total++;
+
+
+        actualizar();
+
+        Array.from(form.elements).forEach(el => el.disabled = true);
+        document.getElementById('msj').textContent = '¡Gracias por tu voto lo tendremos en cuenta!';
+    });
+
+    
+    actualizar();
+</script>
+</body>
+</html>
